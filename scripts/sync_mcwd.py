@@ -143,7 +143,6 @@ def strip_tags(raw_html: str) -> str:
 def extract_notice_chunks(page_html: str) -> List[str]:
     chunks: List[str] = []
 
-    # Prefer semantic blocks first
     for tag in ("article", "tr", "li"):
         matches = re.findall(rf"<{tag}[^>]*>.*?</{tag}>", page_html, flags=re.S | re.I)
         for m in matches:
@@ -154,7 +153,6 @@ def extract_notice_chunks(page_html: str) -> List[str]:
     if chunks:
         return chunks
 
-    # Fallback: group nearby lines into sliding windows so multi-line notices stay together
     lines = [ln.strip() for ln in strip_tags(page_html).splitlines() if len(ln.strip()) > 15]
     for i in range(len(lines)):
         window = " ".join(lines[i : i + 4])
