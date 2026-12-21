@@ -5,15 +5,30 @@ on:
     - cron: "*/30 * * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    env:
+      MCWD_URLS: "https://www.mcwd.gov.ph/ords/production/r/mcwd-website/news?clear=55&p55_news_selected=interruption"
+      MCWD_FRESHNESS_HOURS: "48"
+      MCWD_ALLOW_FUTURE_DAYS: "7"
+      MCWD_MAX_RETRIES: "3"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: pip install firebase-admin
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install firebase-admin
+
       - name: Run MCWD Firestore sync
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
