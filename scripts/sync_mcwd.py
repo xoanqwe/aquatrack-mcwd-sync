@@ -15,7 +15,7 @@ MCWD_URLS: List[str] = [
     u.strip()
     for u in os.environ.get(
         "MCWD_URLS",
-        "https://mcwd.gov.ph/water-service-interruptions/,https://mcwd.gov.ph/category/advisories/",
+        "https://www.mcwd.gov.ph/ords/production/r/mcwd-website/news?clear=55&p55_news_selected=interruption",
     ).split(",")
     if u.strip()
 ]
